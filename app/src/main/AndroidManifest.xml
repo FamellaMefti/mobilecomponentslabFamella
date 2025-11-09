@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="com.informatika.mobilecomponentslabFamella"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 🔐 Permissions yang wajib untuk alarm & notifikasi -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:label="Mobile ComponentsLab Famella"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.mobilecomponentslabFamella">
+
+        <!-- 🏠 Activity utama -->
+        <activity
+            android:name="com.informatika.mobilecomponentslabFamella.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 📱 Activity lainnya -->
+        <activity
+            android:name="com.informatika.mobilecomponentslabFamella.sharedprefs.SharedPrefsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.informatika.mobilecomponentslabFamella.recyclerview.RecyclerViewActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.informatika.mobilecomponentslabFamella.roomdb.RoomActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.informatika.mobilecomponentslabFamella.alarm.AlarmActivity"
+            android:exported="false" />
+
+        <!-- 🔔 Receiver untuk alarm -->
+        <receiver
+            android:name="com.informatika.mobilecomponentslabFamella.alarm.AlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+    </application>
+</manifest>
